@@ -1,0 +1,141 @@
+/* 🧭 Encabezado principal */
+body{
+    margin: 0;
+}
+
+.topheader {
+  background: linear-gradient(90deg, var(--rosa), var(--celeste));
+  flex-direction: column; /* Apilar elementos verticalmente */
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* 🧁 Logo */
+.topnav img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+/* 📋 Menú principal */
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* Lista principal del menú */
+nav ul {
+    display: flex;
+    gap:500px; /* Espaciado entre los elementos del menú */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Enlaces del menú */
+nav ul li a {
+    text-decoration: none;
+    color: var(--blanco); /* Cambiar color del texto según tema */
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: var(--rosa-hover);
+    transform: scale(1.1); /* Efecto de zoom */
+}
+
+/* Dropdown (submenú) */
+nav ul li {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%; /* Se posiciona debajo del elemento principal */
+    left: 0;
+    background-color: var(--rosa-suave); /* Rosa suave combinando con el título */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    list-style: none;
+    min-width: 90px; /* Ancho mínimo del submenú */
+    z-index: 10;
+}
+.dropdown li {
+    margin: 7px 0;
+}
+.dropdown li a {
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: normal;
+}
+.dropdown li a:hover {
+    color: var(--rosa-hover);
+}
+nav ul li:hover .dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Media query para pantallas pequeñas ===== */
+@media (max-width: 768px) {
+  .topheader {
+    padding: 10px 15px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .topnav img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0; /* Eliminamos el gran espaciado horizontal */
+    width: 100%;
+    align-items: center;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .dropdown {
+    position: static; /* Que los submenús se apilen debajo */
+    box-shadow: none;
+    background-color: var(--rosa-suave);
+  }
+}
